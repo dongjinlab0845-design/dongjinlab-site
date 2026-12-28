@@ -293,6 +293,7 @@ svg{display:block;max-width:100%}
 .hero-sub{margin-top:18px;max-width:30em;font-size:17px;line-height:1.74;color:var(--hero-quiet)}
 .hero-sub strong{color:var(--hero-ink);font-weight:700}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta .btn-line{flex:1 1 auto;padding-inline:16px}
 .hero-alt{margin-top:12px;font-size:15px;color:var(--hero-quiet)}
 .hero-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--hero-quiet);text-decoration:underline;text-underline-offset:3px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13);font-size:14.5px;color:var(--hero-quiet)}
@@ -310,6 +311,7 @@ svg{display:block;max-width:100%}
 .hero-fig figcaption{margin-top:12px;padding-right:4px;font-size:13.5px;letter-spacing:.005em;color:var(--hero-quiet);text-align:right}
 @media (min-width:820px){
   .hero-cta .btn-call{flex:0 1 auto}
+  .hero-cta .btn-line{flex:0 1 auto;padding-inline:22px}
 }
 @media (min-width:760px){
   .hero-in{grid-template-columns:1.02fr .98fr;align-items:center;gap:44px;padding:68px 32px 64px}
@@ -500,6 +502,10 @@ svg{display:block;max-width:100%}
 .c-tel-ic .ic{width:22px;height:22px;stroke-width:2}
 .c-hint{margin-top:16px;font-size:14px;line-height:1.65;color:var(--hero-quiet)}
 .contact-call .c-label + .c-tel{margin-bottom:22px}
+.c-actions{display:flex;flex-wrap:wrap;gap:10px}
+.c-actions .btn{flex:1 1 auto;min-height:54px;padding:0 18px;font-size:16.5px}
+.c-actions .copy-btn{flex:1 1 auto;justify-content:center;min-height:54px;padding:0 18px;border-radius:14px;font-size:16px}
+.c-actions .copy-btn .ic{width:18px;height:18px}
 
 .contact-info{display:flex;flex-direction:column}
 .crow{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:4px;padding:17px 0;border-top:1px solid rgba(255,255,255,.13)}
@@ -568,6 +574,7 @@ svg{display:block;max-width:100%}
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.3L19 7.6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 4.5h14a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2h-6.6l-4.8 3.2v-3.2H5a2.2 2.2 0 0 1-2.2-2.2V6.7A2.2 2.2 0 0 1 5 4.5z"/><path d="M7.8 10.5h.01M12 10.5h.01M16.2 10.5h.01"/></symbol>
   </defs>
 </svg>
 
@@ -609,6 +616,9 @@ svg{display:block;max-width:100%}
           <a class="btn btn-key btn-call" href="tel:01089254568" aria-label="대표 직통 휴대폰 010-8925-4568로 전화 걸기">
             <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
             <span class="btn-call-text"><span class="btn-call-label">대표 직통 · 휴대폰</span><span class="btn-call-num mono">010-8925-4568</span></span>
+          </a>
+          <a class="btn btn-line btn-sms" href="sms:01089254568?body=%5B%EB%8F%99%EC%A7%84%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20" aria-label="대표 직통 휴대폰 010-8925-4568로 문자 문의하기">
+            <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>문자 문의
           </a>
           <a class="btn btn-line" href="#contact">견적·제작 문의<svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
         </div>
@@ -1011,7 +1021,17 @@ svg{display:block;max-width:100%}
             <span class="mono">010-8925-4568</span>
             <span class="c-tel-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
           </a>
-          <p class="c-hint">번호를 누르면 통화로 연결됩니다.<br>이메일과 주소는 ‘복사’ 버튼을 누르거나, 길게 눌러 선택해 복사할 수 있습니다.</p>
+          <div class="c-actions">
+            <a class="btn btn-key btn-sms" href="sms:01089254568?body=%5B%EB%8F%99%EC%A7%84%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20" aria-label="대표 직통 휴대폰 010-8925-4568로 문자 문의하기">
+              <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>문자로 문의하기
+            </a>
+            <button class="copy-btn" type="button" data-copy="010-8925-4568" data-name="휴대폰 번호" data-idle="번호 복사" data-done="복사됨" data-select=".c-tel .mono">
+              <svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+              <svg class="ic ic-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <span class="copy-text">번호 복사</span>
+            </button>
+          </div>
+          <p class="c-hint">번호를 누르면 통화로 연결되고, ‘문자로 문의하기’를 누르면 문자 앱에 ‘[동진랩 문의]’ 문구가 미리 입력됩니다. 전화·문자 모두 대표 직통 010-8925-4568로 연락하시면 됩니다.<br>이메일과 주소는 ‘복사’ 버튼을 누르거나, 길게 눌러 선택해 복사할 수 있습니다.</p>
         </div>
 
         <div class="contact-info">
@@ -1133,7 +1153,8 @@ svg{display:block;max-width:100%}
       var idle = btn.getAttribute('data-idle') || '복사';
       var done = btn.getAttribute('data-done') || '복사됨';
       var row = btn.closest ? btn.closest('.crow') : null;
-      var val = row ? row.querySelector('.crow-val') : null;
+      var sel = btn.getAttribute('data-select') || '';
+      var val = row ? row.querySelector('.crow-val') : (sel ? document.querySelector(sel) : null);
 
       var ok = copyValue(value, val);
       btn.classList.toggle('is-copied', ok);
@@ -1165,6 +1186,17 @@ svg{display:block;max-width:100%}
       var ok = copyValue(addr, a);
       if (ok) clearSelection();
       if (live) live.textContent = ok ? '이메일 주소 ' + addr + '을(를) 복사했습니다.' : '이메일 주소는 ' + addr + '입니다.';
+    });
+  });
+
+  /* iOS는 sms: 링크의 본문 인자를 &body= 로, 안드로이드는 ?body= 로 받는다.
+     링크 자체는 ?body= 로 두고, iOS에서 누를 때만 구분자를 바꾼다. */
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="sms:"]'), function (a) {
+    a.addEventListener('click', function () {
+      if (!isIOS) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('?body=') !== -1) a.setAttribute('href', href.replace('?body=', '&body='));
     });
   });
 
