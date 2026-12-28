@@ -300,7 +300,8 @@ svg{display:block;max-width:100%}
 .hero-sub{margin-top:18px;max-width:30em;font-size:17px;line-height:1.74;color:var(--hero-quiet)}
 .hero-sub strong{color:var(--hero-ink);font-weight:700}
 /* 본문 설명 문단 — 양쪽 정렬로 줄 끝을 반듯하게 (제목·라벨·버튼·짧은 캡션은 제외) */
-.hero-sub,.sec-lead,.cap-body,.field-body,.case-body,.company-story p,.equip-use,.faq-a p,.c-lead,.c-hint,.qform-desc,.qnote{text-align:justify;text-justify:inter-word;text-wrap:pretty}
+.hero-sub,.sec-lead,.cap-body,.field-body,.case-body,.company-story p,.equip-use,.faq-a p,.c-lead,.c-hint,.qform-desc,.qnote{text-align:justify;text-justify:inter-word;text-wrap:pretty;word-break:normal}
+.nb{white-space:nowrap}
 .hero-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 .hero-cta .btn{min-height:56px;padding-inline:12px;font-size:16.5px;white-space:nowrap}
 .hero-cta .btn-form{grid-column:1/-1}
@@ -678,7 +679,7 @@ svg{display:block;max-width:100%}
       <div class="hero-copy">
         <img class="hero-logo" src="logo-dark.png" alt="동진랩" width="468" height="117">
         <h1 id="hero-title">30년 금형 기술로,<br><span class="hl">도면부터 양산까지</span></h1>
-        <p class="hero-sub">2008년 경기도 포천에서 동진CNC로 창업해 2026년 동진랩으로 상호를 변경한 <strong>플라스틱 사출금형</strong> 전문 기업입니다. 금형 경력 30년 대표가 기구설계부터 금형 설계·제작, 금형 관리·유지보수, 3D 프린팅, 사출·임가공 연계까지 한 흐름으로 대응합니다.</p>
+        <p class="hero-sub">2008년 경기도 포천에서 동진CNC로 창업해 2026년 동진랩으로 상호를 변경한 <strong>플라스틱 사출금형</strong> 전문 기업입니다. 금형 경력 30년의 대표가 기구설계, 금형 설계·제작, 금형 관리·유지보수, 3D 프린팅과 사출·임가공 연계까지 한 흐름으로 대응합니다.</p>
         <div class="hero-cta">
           <a class="btn btn-key btn-sms" href="sms:01089254568?body=%5B%EB%8F%99%EC%A7%84%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20" aria-label="010-8925-4568로 문자 문의하기">
             <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>문자 문의
@@ -1048,7 +1049,7 @@ svg{display:block;max-width:100%}
             <span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>네. 프레스·다이캐스팅 금형도 병행하며, 전기부품 단조금형(프레스 금형) 제작 경험도 있습니다. 소량·시제품 건은 형상과 수량, 요구 사양에 따라 진행 방식이 달라지므로, 도면·샘플·간단한 아이디어를 가지고 문자(010-8925-4568), 카카오톡, 이메일(dongjin0845@daum.net)로 먼저 문의해 주시기 바랍니다.</p>
+            <p>네. 프레스·다이캐스팅 금형도 병행하며, 전기부품 단조금형(프레스 금형) 제작 경험도 있습니다. 소량·시제품 건은 형상과 수량, 요구 사양에 따라 진행 방식이 달라지므로, 도면·샘플·간단한 아이디어를 가지고 문자(<span class="nb">010-8925-4568</span>), 카카오톡, 이메일(<span class="nb">dongjin0845@daum.net</span>)로 먼저 문의해 주시기 바랍니다.</p>
           </div>
         </details>
 
@@ -1058,7 +1059,7 @@ svg{display:block;max-width:100%}
             <span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>도면·샘플·간단한 아이디어만 있으셔도 됩니다. 이메일(dongjin0845@daum.net)로 보내 주시거나, 문자(010-8925-4568)·카카오톡으로 문의해 주셔도 됩니다.</p>
+            <p>도면·샘플·간단한 아이디어만 있으셔도 됩니다. 이메일(<span class="nb">dongjin0845@daum.net</span>)로 보내 주시거나, 문자(<span class="nb">010-8925-4568</span>)·카카오톡으로 문의해 주셔도 됩니다.</p>
           </div>
         </details>
 
@@ -1068,7 +1069,7 @@ svg{display:block;max-width:100%}
             <span class="faq-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
           </summary>
           <div class="faq-a">
-            <p>사업장은 경기도 포천시 소흘읍 응골길에 있습니다. 문자 010-8925-4568, 이메일 dongjin0845@daum.net, 카카오톡 오픈채팅으로 문의하실 수 있습니다.</p>
+            <p>사업장은 경기도 포천시 소흘읍 응골길에 있습니다. 문자 <span class="nb">010-8925-4568</span>, 이메일 <span class="nb">dongjin0845@daum.net</span>, 카카오톡 오픈채팅으로 문의하실 수 있습니다.</p>
           </div>
         </details>
 
