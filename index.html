@@ -530,6 +530,61 @@ svg{display:block;max-width:100%}
   .crow-val{font-size:18px}
 }
 
+/* ── 간단 견적 문의 폼 ─────────────────────── */
+.contact-form{
+  grid-column:1/-1;
+  padding-top:26px;
+  border-top:1px solid rgba(255,255,255,.13);
+}
+.qform-title{font-size:clamp(1.2rem,5.2vw,1.45rem);font-weight:800;letter-spacing:-0.03em;color:var(--hero-ink)}
+.qform-desc{margin-top:8px;max-width:40em;font-size:15px;line-height:1.68;color:var(--hero-quiet)}
+.qform-desc a,.qnote a{color:var(--hero-accent);text-decoration:underline;text-underline-offset:3px}
+.qform{display:grid;gap:16px;margin-top:20px}
+.qfield{display:flex;flex-direction:column;gap:7px;min-width:0}
+.qlabel{display:flex;align-items:baseline;gap:6px;font-size:14.5px;font-weight:700;letter-spacing:.01em;color:var(--hero-ink)}
+.qreq{color:var(--hero-accent);font-weight:800}
+.qopt{font-size:13px;font-weight:600;color:var(--hero-quiet)}
+.qinput{
+  display:block;width:100%;min-height:52px;padding:13px 16px;border-radius:12px;
+  border:1px solid rgba(160,195,235,.30);
+  background:rgba(255,255,255,.07);
+  color:var(--hero-ink);
+  font:inherit;font-size:16.5px;line-height:1.5;letter-spacing:-0.01em;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out;
+}
+.qinput::placeholder{color:rgba(169,190,211,.72);opacity:1}
+.qinput:hover{border-color:rgba(160,195,235,.50)}
+.qinput:focus{outline:none;border-color:var(--hero-accent);background:rgba(255,255,255,.10);box-shadow:0 0 0 3px rgba(99,167,255,.22)}
+.qinput:-webkit-autofill{-webkit-text-fill-color:var(--hero-ink);-webkit-box-shadow:0 0 0 1000px #14304E inset;caret-color:var(--hero-ink)}
+.qtextarea{min-height:132px;resize:vertical}
+.qhp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.qnote{font-size:14px;line-height:1.65;color:var(--hero-quiet)}
+.qsubmit-row{display:flex}
+.qsubmit{flex:1 1 auto;min-height:56px;padding-inline:24px}
+.qsubmit[disabled]{opacity:.72;cursor:progress}
+.qsubmit[disabled]:active{transform:none}
+.qstatus{display:none;padding:13px 16px;border-radius:12px;font-size:15.5px;font-weight:600;line-height:1.6;letter-spacing:-0.01em}
+.qstatus.is-show{display:block}
+.qstatus.is-ok{background:rgba(99,167,255,.14);border:1px solid rgba(99,167,255,.45);color:var(--hero-ink)}
+.qstatus.is-err{background:rgba(255,130,130,.13);border:1px solid rgba(255,145,145,.48);color:#FFDADA}
+@media (min-width:900px){
+  .contact-form{padding-top:30px}
+  .qform{
+    grid-template-columns:1fr 1.1fr;column-gap:14px;align-items:start;
+    grid-template-areas:"name msg" "contact msg" "note note" "submit submit" "status status";
+  }
+  .qform .qname{grid-area:name}
+  .qform .qcontact{grid-area:contact}
+  .qform .qmsg{grid-area:msg}
+  .qform .qnote{grid-area:note}
+  .qform .qsubmit-row{grid-area:submit}
+  .qform .qstatus{grid-area:status}
+  .qmsg .qtextarea{min-height:154px}
+  .qsubmit-row{justify-content:flex-start}
+  .qsubmit{flex:0 1 320px}
+}
+
 /* ── 푸터 ─────────────────────────────────── */
 .foot{margin-top:clamp(52px,8vw,92px);background:linear-gradient(180deg,#0B2036 0%,#081A2C 100%);color:var(--hero-ink);padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
 .foot-in{display:flex;flex-direction:column;gap:14px}
@@ -575,6 +630,7 @@ svg{display:block;max-width:100%}
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.3L19 7.6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 4.5h14a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2h-6.6l-4.8 3.2v-3.2H5a2.2 2.2 0 0 1-2.2-2.2V6.7A2.2 2.2 0 0 1 5 4.5z"/><path d="M7.8 10.5h.01M12 10.5h.01M16.2 10.5h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.8 13.2"/><path d="M21 3l-6.4 18-3.8-7.8L3 9.4 21 3z"/></symbol>
   </defs>
 </svg>
 
@@ -1055,6 +1111,39 @@ svg{display:block;max-width:100%}
             <p class="crow-val">경기도 포천시 소흘읍 응골길</p>
           </div>
         </div>
+
+        <div class="contact-form">
+          <h3 class="qform-title" id="qform-title">간단 견적 문의</h3>
+          <p class="qform-desc">아래 내용을 적어 보내 주시면 이메일(<a href="mailto:dongjin0845@daum.net">dongjin0845@daum.net</a>)로 바로 전달됩니다. 아는 만큼만 간단히 적어 주셔도 됩니다.</p>
+          <form class="qform" id="quote-form" action="https://formsubmit.co/dongjin0845@daum.net" method="POST" aria-labelledby="qform-title">
+            <input type="hidden" name="_subject" value="[동진랩 홈페이지 문의] 새 견적/제작 문의가 도착했습니다">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="qfield qname">
+              <label class="qlabel" for="qf-name">성함 / 업체명 <span class="qreq" aria-hidden="true">*</span></label>
+              <input class="qinput" id="qf-name" name="성함 / 업체명" type="text" autocomplete="name" required placeholder="예) 홍길동 / ○○산업">
+            </div>
+            <div class="qfield qcontact">
+              <label class="qlabel" for="qf-contact">연락처 <span class="qreq" aria-hidden="true">*</span><span class="qopt">전화 또는 이메일</span></label>
+              <input class="qinput" id="qf-contact" name="연락처" type="text" autocomplete="tel" required placeholder="예) 010-0000-0000 또는 name@email.com">
+            </div>
+            <div class="qfield qmsg">
+              <label class="qlabel" for="qf-message">문의 내용 <span class="qreq" aria-hidden="true">*</span></label>
+              <textarea class="qinput qtextarea" id="qf-message" name="문의 내용" rows="4" required placeholder="예) 플라스틱 사출금형 견적 문의 — 제품 종류, 수량, 도면 보유 여부 등"></textarea>
+            </div>
+            <div class="qhp" aria-hidden="true">
+              <label for="qf-honey">이 칸은 비워 두세요</label>
+              <input id="qf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="qnote">도면·사진 첨부는 문자 문의 또는 이메일(<a href="mailto:dongjin0845@daum.net">dongjin0845@daum.net</a>)로 보내 주세요.</p>
+            <div class="qsubmit-row">
+              <button class="btn btn-key qsubmit" type="submit">
+                <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span class="qsubmit-text">견적 문의 보내기</span>
+              </button>
+            </div>
+            <p class="qstatus" id="quote-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -1206,6 +1295,66 @@ svg{display:block;max-width:100%}
       if (href.indexOf('?body=') !== -1) a.setAttribute('href', href.replace('?body=', '&body='));
     });
   });
+
+  /* 간단 견적 문의 폼 — FormSubmit AJAX(JSON)로 페이지 이탈 없이 전송 */
+  var quoteForm = document.getElementById('quote-form');
+  var quoteStatus = document.getElementById('quote-status');
+  if (quoteForm && quoteStatus) {
+    var quoteBtn = quoteForm.querySelector('.qsubmit');
+    var quoteBtnText = quoteForm.querySelector('.qsubmit-text');
+    var quoteBusy = false;
+    var quoteIdleText = quoteBtnText ? quoteBtnText.textContent : '견적 문의 보내기';
+
+    var quoteStatusMsg = function (type, msg) {
+      quoteStatus.classList.remove('is-ok', 'is-err');
+      quoteStatus.classList.add('is-show', type === 'ok' ? 'is-ok' : 'is-err');
+      quoteStatus.textContent = msg;
+    };
+    var quoteSetBusy = function (on) {
+      quoteBusy = on;
+      if (quoteBtn) {
+        quoteBtn.disabled = on;
+        quoteBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+      }
+      if (quoteBtnText) quoteBtnText.textContent = on ? '보내는 중…' : quoteIdleText;
+    };
+
+    quoteForm.addEventListener('submit', function (e) {
+      if (quoteBusy) { e.preventDefault(); return; }
+      if (!window.fetch || !window.JSON) return; /* 지원하지 않는 브라우저는 기본 POST로 전송 */
+      e.preventDefault();
+      if (!quoteForm.checkValidity()) { quoteForm.reportValidity(); return; }
+
+      var payload = {};
+      Array.prototype.forEach.call(quoteForm.elements, function (el) {
+        if (el.name && !el.disabled) payload[el.name] = el.value;
+      });
+
+      quoteSetBusy(true);
+      quoteStatus.classList.remove('is-show', 'is-ok', 'is-err');
+
+      fetch('https://formsubmit.co/ajax/dongjin0845@daum.net', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().then(function (json) { return json || {}; }, function () { return { success: false }; });
+        })
+        .then(function (json) {
+          if (json.success === true || json.success === 'true') {
+            quoteForm.reset();
+            quoteStatusMsg('ok', '문의가 접수되었습니다. 확인 후 연락드리겠습니다.');
+          } else {
+            quoteStatusMsg('err', '보내지 못했습니다. 잠시 후 다시 시도하시거나, 전화(010-8925-4568) · 이메일(dongjin0845@daum.net)로 문의해 주세요.');
+          }
+        })
+        .catch(function () {
+          quoteStatusMsg('err', '인터넷 연결을 확인한 뒤 다시 시도하시거나, 전화(010-8925-4568) · 이메일(dongjin0845@daum.net)로 문의해 주세요.');
+        })
+        .then(function () { quoteSetBusy(false); });
+    });
+  }
 
   var items = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
