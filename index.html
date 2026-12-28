@@ -1119,13 +1119,14 @@ svg{display:block;max-width:100%}
             <input type="hidden" name="_subject" value="[동진랩 홈페이지 문의] 새 견적/제작 문의가 도착했습니다">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_url" value="https://dongjinlab.kr/">
             <div class="qfield qname">
               <label class="qlabel" for="qf-name">성함 / 업체명 <span class="qreq" aria-hidden="true">*</span></label>
               <input class="qinput" id="qf-name" name="성함 / 업체명" type="text" autocomplete="name" required placeholder="예) 홍길동 / ○○산업">
             </div>
             <div class="qfield qcontact">
               <label class="qlabel" for="qf-contact">연락처 <span class="qreq" aria-hidden="true">*</span><span class="qopt">전화 또는 이메일</span></label>
-              <input class="qinput" id="qf-contact" name="연락처" type="text" autocomplete="tel" required placeholder="예) 010-0000-0000 또는 name@email.com">
+              <input class="qinput" id="qf-contact" name="연락처" type="text" autocomplete="tel" required placeholder="예) 010-0000-0000 또는 이메일">
             </div>
             <div class="qfield qmsg">
               <label class="qlabel" for="qf-message">문의 내용 <span class="qreq" aria-hidden="true">*</span></label>
@@ -1133,7 +1134,7 @@ svg{display:block;max-width:100%}
             </div>
             <div class="qhp" aria-hidden="true">
               <label for="qf-honey">이 칸은 비워 두세요</label>
-              <input id="qf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+              <input id="qf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
             <p class="qnote">도면·사진 첨부는 문자 문의 또는 이메일(<a href="mailto:dongjin0845@daum.net">dongjin0845@daum.net</a>)로 보내 주세요.</p>
             <div class="qsubmit-row">
