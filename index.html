@@ -1031,7 +1031,7 @@ svg{display:block;max-width:100%}
               <span class="copy-text">번호 복사</span>
             </button>
           </div>
-          <p class="c-hint">번호를 누르면 통화로 연결되고, ‘문자로 문의하기’를 누르면 문자 앱에 ‘[동진랩 문의]’ 문구가 미리 입력됩니다. 전화·문자 모두 대표 직통 010-8925-4568로 연락하시면 됩니다.<br>이메일과 주소는 ‘복사’ 버튼을 누르거나, 길게 눌러 선택해 복사할 수 있습니다.</p>
+          <p class="c-hint">번호를 누르면 통화로, ‘문자로 문의하기’를 누르면 문자로 연결됩니다. 문자에는 ‘[동진랩 문의]’ 문구가 미리 입력됩니다.<br>이메일과 주소는 ‘복사’ 버튼을 누르거나, 길게 눌러 선택해 복사할 수 있습니다.</p>
         </div>
 
         <div class="contact-info">
@@ -1145,6 +1145,13 @@ svg{display:block;max-width:100%}
   }
 
   var timers = new WeakMap();
+
+  /* 받침 유무에 맞는 조사를 붙인다. 한글 글자가 아니면 받침 있는 것으로 본다. */
+  function withJosa(word, withBatchim, withoutBatchim) {
+    var c = word.charCodeAt(word.length - 1);
+    var hangul = c >= 0xAC00 && c <= 0xD7A3;
+    return word + (hangul && (c - 0xAC00) % 28 === 0 ? withoutBatchim : withBatchim);
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
     btn.addEventListener('click', function () {
       var value = btn.getAttribute('data-copy') || '';
@@ -1162,11 +1169,11 @@ svg{display:block;max-width:100%}
       if (ok) {
         clearSelection();
         if (txt) txt.textContent = done;
-        if (live) live.textContent = name + '을(를) 복사했습니다.';
+        if (live) live.textContent = withJosa(name, '을', '를') + ' 복사했습니다.';
       } else {
         if (val) selectText(val);
         if (txt) txt.textContent = '길게 눌러 복사';
-        if (live) live.textContent = name + '을 길게 눌러 선택한 뒤 복사해 주세요.';
+        if (live) live.textContent = withJosa(name, '을', '를') + ' 길게 눌러 선택한 뒤 복사해 주세요.';
       }
       var prev = timers.get(btn);
       if (prev) clearTimeout(prev);
@@ -1185,7 +1192,7 @@ svg{display:block;max-width:100%}
       var addr = (a.getAttribute('href') || '').replace(/^mailto:/, '');
       var ok = copyValue(addr, a);
       if (ok) clearSelection();
-      if (live) live.textContent = ok ? '이메일 주소 ' + addr + '을(를) 복사했습니다.' : '이메일 주소는 ' + addr + '입니다.';
+      if (live) live.textContent = ok ? withJosa('이메일 주소 ' + addr, '을', '를') + ' 복사했습니다.' : '이메일 주소는 ' + addr + '입니다.';
     });
   });
 
