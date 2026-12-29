@@ -303,7 +303,7 @@ svg{display:block;max-width:100%}
 .hero-cta .btn{min-height:56px;padding-inline:12px;font-size:16.5px;white-space:nowrap}
 .hero-cta .btn-form{grid-column:1/-1}
 .hero-alt{margin-top:12px;font-size:15px;color:var(--hero-quiet)}
-.hero-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--hero-quiet);text-decoration:underline;text-underline-offset:3px}
+.hero-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--hero-quiet);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13);font-size:14.5px;color:var(--hero-quiet)}
 .hero-facts li{display:flex;align-items:baseline;gap:7px}
 .hero-facts .mono{color:var(--hero-ink);font-size:14px;font-weight:700;letter-spacing:.03em}
@@ -444,8 +444,14 @@ svg{display:block;max-width:100%}
 .tb-row dt{padding-top:1px;font-size:14.5px;font-weight:600;color:var(--quiet)}
 .tb-row dd{min-width:0;font-weight:600;line-height:1.5}
 .tb-row dd.mono{font-weight:600;letter-spacing:.01em}
+.tb-row dd.tb-email{white-space:nowrap;font-size:clamp(13.5px,3.7vw,15.5px);letter-spacing:0}
+.tb-row dd.tb-email a{white-space:nowrap}
 .tb-sub{display:block;margin-top:2px;font-size:14.5px;font-weight:500;color:var(--quiet)}
 .tb-row dd.mono .tb-sub{font-family:var(--sans);letter-spacing:-0.01em}
+@media (max-width:420px){
+  .tb-row{grid-template-columns:104px 1fr;padding-inline:16px}
+  .tb-row dt{font-size:14px}
+}
 @media (min-width:520px){.tb-row{grid-template-columns:140px 1fr}}
 @media (min-width:900px){
   .company-grid{grid-template-columns:1.05fr .95fr;gap:32px;align-items:start;margin-top:44px}
@@ -519,7 +525,7 @@ svg{display:block;max-width:100%}
 .crow:last-child{padding-bottom:0}
 .crow-label{grid-column:1;grid-row:1;font-size:14.5px;font-weight:700;letter-spacing:.02em;color:var(--hero-quiet)}
 .crow-val{grid-column:1/-1;grid-row:2;min-width:0;font-size:17.5px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;-webkit-user-select:text;user-select:text}
-.crow-val.mono{font-size:16.5px;font-weight:600;letter-spacing:0}
+.crow-val.mono{font-size:16.5px;font-weight:600;letter-spacing:0;white-space:nowrap}
 .crow-val.is-minor{font-size:16px;font-weight:600;color:var(--hero-quiet);letter-spacing:.01em}
 .crow-sub{grid-column:1/-1;font-size:14.5px;line-height:1.6;color:var(--hero-quiet)}
 .crow .copy-btn{grid-column:2;grid-row:1}
@@ -948,7 +954,9 @@ svg{display:block;max-width:100%}
             <div class="tb-row"><dt>주력 분야</dt><dd>플라스틱 사출금형 설계·제작<span class="tb-sub">자동차 램프금형 협력 제작·수리 · 전기부품 단조금형(프레스)</span><span class="tb-sub">프레스·다이캐스팅 금형 병행</span></dd></div>
             <div class="tb-row"><dt>사업장</dt><dd>경기도 포천시 소흘읍</dd></div>
             <div class="tb-row"><dt>연락처</dt><dd class="mono">010-8925-4568<span class="tb-sub">문자·카톡 우선 상담</span></dd></div>
-            <div class="tb-row"><dt>이메일</dt><dd class="mono"><a href="mailto:dongjin0845@daum.net">dongjin0845@daum.net</a></dd></div>
+            <div class="tb-row"><dt>전화</dt><dd class="mono">031-541-4518</dd></div>
+            <div class="tb-row"><dt>팩스</dt><dd class="mono">031-541-4519</dd></div>
+            <div class="tb-row"><dt>이메일</dt><dd class="mono tb-email"><a href="mailto:dongjin0845@daum.net">dongjin0845@daum.net</a></dd></div>
           </dl>
         </div>
       </div>
